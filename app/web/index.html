@@ -6,19 +6,12 @@
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.png">
 <title>Letrero LED</title>
-<meta name="claude:search" content="Letrero LED digital en pantalla completa: escribe un texto y se desplaza como un panel de puntos luminosos. Permite elegir color, modo arcoíris, velocidad, tamaño de los LEDs, dirección y parpadeo. Parecido a un marquee o cartel LED de tienda.">
 <style>
 :root{color-scheme:dark;--panel:#15151a;--line:#2a2a33;--ink:#f2f2f5;--mut:#9a9aa8;--acc:#ff1744}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:pointer;touch-action:manipulation}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<canvas id="led"></canvas>
-
-<style>
 #hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000a;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;color:var(--mut);pointer-events:none;transition:opacity .6s}
 #hint.off{opacity:0}
 #panel{position:fixed;left:50%;bottom:0;transform:translate(-50%,0);width:min(560px,100%);max-height:86vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));transition:transform .3s ease;box-shadow:0 -10px 40px #000c}
@@ -42,6 +35,9 @@ button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
 .primary{background:var(--acc);border-color:var(--acc);font-weight:600}
 </style>
+</head>
+<body>
+<canvas id="led"></canvas>
 <div id="hint" class="off">Toca la pantalla para editar</div>
 <div id="panel">
   <div class="head"><b>Letrero LED</b><button id="close">Mostrar ▶</button></div>
@@ -108,12 +104,12 @@ function buildMask() {
           a += al; R += A[i] * al; G += A[i + 1] * al; B += A[i + 2] * al;
           diff += Math.abs(A[i + 1] - Bp[i + 1]) * al;
         }
-      if (a < area * 255 * 0.45) continue;                 // cobertura < 45 % → apagado
-      if (diff / a > 60) { data[r * w + x] = 1; continue; } // texto
+      if (a < area * 255 * 0.45) continue;
+      if (diff / a > 60) { data[r * w + x] = 1; continue; }
       R /= a; G /= a; B /= a;
       const mx = Math.max(R, G, B), lum = 0.299 * R + 0.587 * G + 0.114 * B;
-      if (lum < 80) continue;                               // partes oscuras del emoji → LED apagado
-      const k = Math.min(1.25, 255 / mx);                   // un poco más vivo, sin perder contraste
+      if (lum < 80) continue;
+      const k = Math.min(1.25, 255 / mx);
       data[r * w + x] = 0x1000000 | (R * k & 0xF0) << 16 | (G * k & 0xF0) << 8 | (B * k & 0xF0);
     }
   mask = {w, rows, data};
