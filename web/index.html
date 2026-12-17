@@ -1,212 +1,287 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="icon.png?v=2">
-<link rel="icon" href="icon.png?v=2">
-<title>Letrero LED</title>
-<meta name="claude:search" content="Letrero LED digital en pantalla completa: escribe un texto y se desplaza como un panel de puntos luminosos. Permite elegir color, modo arcoíris, velocidad, tamaño de los LEDs, dirección y parpadeo. Parecido a un marquee o cartel LED de tienda.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frank Oviedo – Portafolio</title>
+<meta name="description" content="Portafolio de Eusebio Frank Oviedo Turpo, Desarrollador Mobile Junior en Arequipa, Perú. Flutter, Swift, Java Spring Boot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--panel:#15151a;--line:#2a2a33;--ink:#f2f2f5;--mut:#9a9aa8;--acc:#ff1744}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
-canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block;cursor:pointer;touch-action:manipulation}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root {
+  /* Paleta Cajathon: negro carbón + hueso + rojo señal; esquinas rectas y el cuadrado rojo como firma. */
+  --bg: #f3f2ef;
+  --surface: #ffffff;
+  --ink: #121212;
+  --muted: #5e5e5b;
+  --line: #dddcd7;
+  --accent: #e23b2a;
+  --accent-soft: #f6e3df;
+  --dark: #121212;
+  --on-dark: #f3f2ef;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: "Space Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 0; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.logo { font: 700 1.1rem var(--display); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+.logo span { color: var(--accent); }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+nav a:hover { color: var(--ink); }
+
+.hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; padding: 64px 0 56px; }
+.kicker { font: 500 .85rem var(--mono); color: var(--accent); margin: 0 0 18px; }
+h1 { font: 700 clamp(2.6rem, 6.5vw, 4.6rem)/0.98 var(--display); letter-spacing: -0.035em; margin: 0 0 22px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { color: var(--muted); max-width: 52ch; margin: 0 0 28px; font-size: 1.15rem; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 0; font-weight: 600; text-decoration: none; font-size: .98rem; border: 1px solid var(--ink); }
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.ghost { color: var(--ink); }
+.btn:hover { transform: translateY(-1px); }
+
+/* Teléfono: el elemento característico de un dev mobile */
+.phone { justify-self: center; width: 260px; aspect-ratio: 9 / 18.5; border-radius: 0; background: var(--ink); padding: 11px; box-shadow: 0 30px 60px -30px rgba(10, 30, 60, .45); }
+.screen { height: 100%; border-radius: 0; background: var(--surface); padding: 30px 16px 16px; display: flex; flex-direction: column; gap: 10px; overflow: hidden; position: relative; }
+.screen::before { content: ""; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 70px; height: 7px; border-radius: 0; background: var(--line); }
+.app-title { font: 700 1rem var(--display); margin: 0 0 4px; }
+.tile { border-radius: 0; padding: 12px; background: var(--accent-soft); font-size: .8rem; line-height: 1.35; }
+.tile b { display: block; font: 700 .95rem var(--display); color: var(--ink); }
+.tile small { color: var(--muted); font-family: var(--mono); font-size: .68rem; }
+.tile.dark { background: var(--ink); color: var(--bg); }
+.tile.dark b { color: var(--bg); }
+.tile.dark small { color: #9aa0a6; }
+.bar { height: 6px; border-radius: 0; background: var(--line); margin-top: 8px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 100%; background: var(--accent); }
+
+section { padding: 64px 0; border-top: 1px solid var(--line); }
+.sec { display: grid; grid-template-columns: 200px 1fr; gap: 32px; }
+.sec-label { font: 500 .8rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding-top: 8px; }
+h2 { font: 700 clamp(1.7rem, 3.2vw, 2.3rem)/1.1 var(--display); letter-spacing: -0.02em; margin: 0 0 20px; text-wrap: balance; }
+p { margin: 0 0 14px; max-width: 65ch; }
+
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+.fact { border: 1px solid var(--line); border-radius: 0; padding: 16px; background: var(--surface); }
+.fact strong { display: block; font: 700 1.9rem/1 var(--display); letter-spacing: -0.02em; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+.fact span { color: var(--muted); font-size: .9rem; }
+
+.projects { display: grid; gap: 18px; }
+.proj { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; padding: 22px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); }
+.proj.featured { border-left: 4px solid var(--accent); }
+.proj h3 { font: 700 1.3rem var(--display); margin: 0; letter-spacing: -0.01em; }
+.proj p { color: var(--muted); margin: 4px 0 10px; grid-column: 1 / -1; }
+.proj .plat { font: 500 .75rem var(--mono); color: var(--muted); white-space: nowrap; align-self: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
+.chips li { font: 500 .76rem var(--mono); padding: 4px 9px; border-radius: 0; background: var(--accent-soft); color: var(--ink); }
+.proj a.more { grid-column: 1 / -1; font-size: .92rem; font-weight: 600; }
+
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 32px; }
+.skills h3 { font: 600 .95rem var(--body); margin: 0 0 8px; }
+
+.certs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.certs li { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.certs li:first-child { padding-top: 0; }
+.certs b { font-weight: 600; }
+.certs small { color: var(--muted); grid-column: 1; }
+.certs .yr { font: 500 .85rem var(--mono); color: var(--muted); grid-row: 1; grid-column: 2; font-variant-numeric: tabular-nums; }
+
+.contact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.contact div { padding: 16px; border: 1px solid var(--line); border-radius: 0; background: var(--surface); }
+.contact span { display: block; font: 500 .75rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.contact a, .contact p { font-weight: 600; margin: 0; word-break: break-word; }
+
+footer { padding: 32px 0 48px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  .bar i { animation: load 1.6s .4s ease-out both; }
+  .btn { transition: transform .15s; }
+  @keyframes rise { from { transform: translateY(18px) rotate(-2deg); } to { transform: none; } }
+  @keyframes load { from { width: 12%; } to { width: 100%; } }
+}
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; padding: 40px 0; }
+  .phone { width: 220px; }
+  .sec { grid-template-columns: 1fr; gap: 8px; }
+  .facts, .skills, .contact { grid-template-columns: 1fr; }
+  nav { gap: 14px; }
+}
+
+/* Bloque oscuro del hero, como el panel izquierdo de referencia */
+.hero-band { background: var(--dark); color: var(--on-dark); }
+.hero-band .top { border-bottom-color: #2a2a2a; }
+.hero-band .logo, .hero-band nav a:hover { color: var(--on-dark); }
+.hero-band nav a { color: #a3a3a0; }
+.hero-band .lede { color: #b9b9b5; }
+.hero-band h1 em { color: var(--on-dark); }
+.hero-band h1::after { content: ""; display: inline-block; width: .36em; height: .36em; background: var(--accent); margin-left: .08em; }
+.hero-band .btn { border-color: var(--on-dark); color: var(--on-dark); }
+.hero-band .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-family: var(--mono); font-weight: 700; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; background: #000; color: var(--on-dark) !important; padding: 6px 12px; font-weight: 700 !important; }
+.kicker::before { content: ""; width: 9px; height: 9px; background: var(--accent); }
+.phone { background: #2a2a2a; box-shadow: 8px 8px 0 var(--accent); }
+.screen { color: var(--ink); }
+.tile.dark, .tile.dark b { color: #fff; }
+.tile.dark { background: var(--accent); }
+.tile.dark small { color: #ffe1dc; }
+.sec-label::before { content: ""; display: inline-block; width: 8px; height: 8px; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
+.proj.featured { border-left-color: var(--accent); }
+.chips li { background: var(--bg); border: 1px solid var(--line); }
+.proj .chips li, .skills .chips li { background: var(--accent-soft); border-color: transparent; }
+.fact strong { color: var(--ink); }
+footer { background: var(--dark); color: #a3a3a0; border: 0; }
+.btn.primary:hover { box-shadow: 4px 4px 0 var(--on-dark); }
 </style>
 </head>
 <body>
-<canvas id="led"></canvas>
+<div class="hero-band"><div class="wrap">
+  <header class="top">
+    <a class="logo" href="#inicio">frank<span>.</span>oviedo</a>
+    <nav aria-label="Secciones">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#certificaciones">Certificaciones</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
 
-<style>
-#hint{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000a;border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;color:var(--mut);pointer-events:none;transition:opacity .6s}
-#hint.off{opacity:0}
-#panel{position:fixed;left:50%;bottom:0;transform:translate(-50%,0);width:min(560px,100%);max-height:86vh;overflow-y:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));transition:transform .3s ease;box-shadow:0 -10px 40px #000c}
-#panel.hide{transform:translate(-50%,105%)}
-.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.head b{font-size:18px}
-label,.lbl{display:block;font-size:14px;color:var(--mut);margin:14px 0 6px}
-input[type=text]{width:100%;font-size:16px;padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c0c10;color:var(--ink)}
-input[type=range]{width:100%;accent-color:var(--acc);height:32px}
-.row{display:flex;align-items:center;justify-content:space-between;color:var(--ink)}
-.row input{width:22px;height:22px;accent-color:var(--acc)}
-#colors{display:flex;flex-wrap:wrap;gap:10px}
-.sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0}
-.sw.on{border-color:#fff}
-.pick{position:relative;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
-.pick input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-button{font:inherit;color:var(--ink);background:#22222a;border:1px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.seg button.on{background:var(--acc);border-color:var(--acc)}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.primary{background:var(--acc);border-color:var(--acc);font-weight:600}
-</style>
-<div id="hint" class="off">Toca la pantalla para editar</div>
-<div id="panel">
-  <div class="head"><b>Letrero LED</b><button id="close">Mostrar ▶</button></div>
-  <label for="text">Texto</label>
-  <input type="text" id="text" maxlength="300" placeholder="Escribe tu mensaje">
-  <div class="lbl">Color</div>
-  <div id="colors"></div>
-  <label class="row">Arcoíris <input type="checkbox" id="rainbow"></label>
-  <label for="speed">Velocidad: <span id="speedV"></span></label>
-  <input type="range" id="speed" min="0" max="15" step="0.5">
-  <label for="rows">Tamaño (filas de LEDs): <span id="rowsV"></span></label>
-  <input type="range" id="rows" min="10" max="40" step="1">
-  <div class="lbl">Dirección</div>
-  <div class="seg" id="dir">
-    <button data-v="left">← Izquierda</button>
-    <button data-v="fixed">Fijo</button>
-    <button data-v="right">Derecha →</button>
+  <div class="hero" id="inicio">
+    <div>
+      <p class="kicker">Arequipa, Perú · Disponible para trabajar</p>
+      <h1>Eusebio Frank Oviedo Turpo, <em>Desarrollador Mobile</em> Junior.</h1>
+      <p class="lede">Construyo apps para Android e iOS con Flutter y SwiftUI, conectadas a APIs en Java Spring Boot y Node.js. Estudio Diseño y Desarrollo de Software en Tecsup y soy egresado de Oracle Next Education.</p>
+      <div class="cta">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn ghost" href="https://github.com/seridem06">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/frank-oviedo-255813188/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <p class="app-title">Mis apps</p>
+        <div class="tile dark"><b>Vozi</b>Práctica de pronunciación<br><small>Flutter · SwiftUI</small></div>
+        <div class="tile"><b>Taxi Tracker</b>Ubicación en tiempo real<br><small>Socket.IO · mapas</small></div>
+        <div class="tile"><b>Yape TTS</b>Pagos leídos en voz alta<br><small>Android · TTS</small></div>
+        <div class="tile"><b>flutter build apk</b><small>release · ok</small><div class="bar"><i></i></div></div>
+      </div>
+    </div>
   </div>
-  <label class="row">Parpadeo <input type="checkbox" id="blink"></label>
-  <div class="actions">
-    <button id="fs">⛶ Pantalla completa</button>
-    <button id="show" class="primary">Mostrar</button>
-  </div>
+</div></div>
+<div class="wrap">
+  <section id="sobre-mi">
+    <div class="sec">
+      <div class="sec-label">Sobre mí</div>
+      <div>
+        <h2>Llegué a la programación por decisión propia y con disciplina.</h2>
+        <p>Tengo 42 años y elegí cambiar de rumbo hacia el desarrollo de software. Me enfoco en apps móviles útiles para el día a día: educación, transporte y pagos. Trabajo con arquitectura MVVM, consumo de APIs REST y bases de datos en la nube.</p>
+        <p>Valoro la responsabilidad, la perseverancia y la honestidad. Aprendo rápido por mi cuenta y documento mi trabajo en GitHub.</p>
+        <div class="facts">
+          <div class="fact"><strong>343 h</strong><span>Oracle Next Education</span></div>
+          <div class="fact"><strong>2</strong><span>plataformas móviles: Android e iOS</span></div>
+          <div class="fact"><strong>80+</strong><span>unidades de transporte en mi sistema de reportes</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="sec">
+      <div class="sec-label">Proyectos</div>
+      <div>
+        <h2>Apps y sistemas que he construido</h2>
+        <div class="projects">
+          <article class="proj featured">
+            <h3>Vozi</h3><span class="plat">Android · iOS · Web</span>
+            <p>App de reconocimiento de voz para que niños practiquen pronunciación. Avanza sola por la lista de palabras cuando la pronunciación es correcta. Versión iOS con síntesis de voz y Supabase con seguridad por filas (RLS).</p>
+            <ul class="chips"><li>Flutter</li><li>Dart</li><li>SwiftUI</li><li>Supabase</li><li>MVVM + Repository</li></ul>
+            <a class="more" href="https://github.com/seridem06/colab_vozi">Ver repositorio</a>
+          </article>
+          <article class="proj">
+            <h3>Taxi Tracker</h3><span class="plat">Android</span>
+            <p>Rastreador de taxis en tiempo real con mapa, almacenamiento local y notificaciones.</p>
+            <ul class="chips"><li>Flutter</li><li>Socket.IO</li><li>flutter_map</li><li>SQLite</li></ul>
+          </article>
+          <article class="proj">
+            <h3>Yape TTS Notifier</h3><span class="plat">Android</span>
+            <p>Escucha las notificaciones de pago de Yape y las lee en voz alta, con servicio en primer plano para funcionar en segundo plano.</p>
+            <ul class="chips"><li>Flutter</li><li>Text-to-Speech</li><li>Foreground Service</li></ul>
+          </article>
+          <article class="proj">
+            <h3>Control de Acceso QR</h3><span class="plat">Móvil · Web</span>
+            <p>Acceso con códigos QR de tokens cifrados y temporales que evitan la reutilización. Lector en app Flutter y WebApp.</p>
+            <ul class="chips"><li>Flutter</li><li>Node.js</li><li>Express</li><li>JWT</li></ul>
+          </article>
+          <article class="proj">
+            <h3>Monitoreo de Transporte</h3><span class="plat">Web API</span>
+            <p>Sistema de control de buses con arquitectura hexagonal: carga de horas por Excel, rutas en Google Maps y reportes de retrasos.</p>
+            <ul class="chips"><li>ASP.NET Core</li><li>PostgreSQL</li><li>Swagger</li></ul>
+          </article>
+          <article class="proj">
+            <h3>Reporte Automático de Retrasos</h3><span class="plat">Python</span>
+            <p>Convierte el Excel diario de horas de paso en el reporte de retrasos y el cuadro de pagos de más de 80 unidades.</p>
+            <ul class="chips"><li>Python</li><li>Pandas</li><li>Google Colab</li></ul>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="sec">
+      <div class="sec-label">Habilidades</div>
+      <div>
+        <h2>Stack técnico</h2>
+        <div class="skills">
+          <div><h3>Mobile</h3><ul class="chips"><li>Flutter</li><li>Dart</li><li>SwiftUI</li><li>UIKit</li><li>SwiftData</li><li>Android</li><li>MVVM</li></ul></div>
+          <div><h3>Backend</h3><ul class="chips"><li>Java</li><li>Spring Boot</li><li>JPA/Hibernate</li><li>Node.js</li><li>Express</li><li>ASP.NET Core</li><li>Django REST</li></ul></div>
+          <div><h3>Datos</h3><ul class="chips"><li>MySQL</li><li>PostgreSQL</li><li>MongoDB</li><li>Firebase</li><li>Supabase</li><li>SQLite</li></ul></div>
+          <div><h3>Cloud y herramientas</h3><ul class="chips"><li>AWS</li><li>Oracle Cloud</li><li>Docker</li><li>Git</li><li>GitHub</li><li>Swagger</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificaciones">
+    <div class="sec">
+      <div class="sec-label">Formación</div>
+      <div>
+        <h2>Educación y certificaciones</h2>
+        <ul class="certs">
+          <li><b>Diseño y Desarrollo de Software</b><span class="yr">En curso</span><small>Tecsup, Arequipa</small></li>
+          <li><b>Oracle Next Education (ONE) G4</b><span class="yr">2023</span><small>Oracle y Alura Latam · 343 horas · Java, Spring Boot, POO, Business Agility · <a href="https://app.aluracursos.com/user/oviedofrank6/fullCertificate/31800fe9ff8455b43e87946f7bfa3fa6">Ver certificado</a></small></li>
+          <li><b>SQL con MySQL Server de Oracle</b><span class="yr">2023</span><small>Alura Latam</small></li>
+          <li><b>Python, Data Science en OCI y Oracle Analytics</b><span class="yr">2023</span><small>Alura Latam</small></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="sec">
+      <div class="sec-label">Contacto</div>
+      <div>
+        <h2>Conversemos sobre tu próximo proyecto móvil</h2>
+        <div class="contact">
+          <div><span>Correo</span><a href="mailto:oviedofrank6@gmail.com">oviedofrank6@gmail.com</a></div>
+          <div><span>Teléfono / WhatsApp</span><a href="https://wa.me/51930416736">+51 930 416 736</a></div>
+          <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/frank-oviedo-255813188/">frank-oviedo-255813188</a></div>
+          <div><span>GitHub</span><a href="https://github.com/seridem06">github.com/seridem06</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </div>
-
-<script>
-{
-const $ = id => document.getElementById(id);
-const canvas = $('led'), ctx = canvas.getContext('2d');
-const PALETTE = ['#ff1744','#ff9100','#ffea00','#00e676','#00e5ff','#2979ff','#d500f9','#ffffff'];
-const DEF = {text:'BIENVENIDOS ✨', color:'#ff1744', rainbow:false, speed:5, rows:20, dir:'left', blink:false};
-const KEY = 'letrero-led-cfg';
-const S = {...DEF};
-try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-
-/* ---------- Máscara del texto (qué LED se enciende) ---------- */
-let mask = null, offset = 0;
-function buildMask() {
-  const rows = S.rows, text = (S.text || '').trim() ? S.text : ' ';
-  const font = s => `900 ${rows * 0.8 * s}px "Arial Black","Segoe UI",Arial,sans-serif`;
-  const m = document.createElement('canvas').getContext('2d', {willReadFrequently: true});
-  m.font = font(1);
-  const base = m.measureText(text).width;
-  const s = Math.max(1, Math.min(4, Math.floor(8000 / Math.max(base, 1))));
-  const w = Math.ceil(base) + 1, c = m.canvas;
-  c.width = w * s; c.height = rows * s;
-  m.font = font(s); m.fillStyle = '#fff'; m.textBaseline = 'middle';
-  m.fillText(text, 0, rows * s / 2 + rows * s * 0.04);
-  const px = m.getImageData(0, 0, c.width, c.height).data;
-  const data = new Uint8Array(w * rows), half = s >> 1;
-  for (let r = 0; r < rows; r++)
-    for (let x = 0; x < w; x++)
-      data[r * w + x] = px[((r * s + half) * c.width + x * s + half) * 4 + 3] > 128 ? 1 : 0;
-  mask = {w, rows, data};
-  offset = 0;
-}
-
-/* ---------- Rejilla y LEDs apagados ---------- */
-let W, H, dot, cols, ox, oy;
-const off = document.createElement('canvas');
-function hexA(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; }
-function layout() {
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  W = canvas.width = Math.round(innerWidth * dpr);
-  H = canvas.height = Math.round(innerHeight * dpr);
-  const gridH = Math.min(H, W * 0.5);
-  dot = gridH / S.rows; cols = Math.ceil(W / dot);
-  ox = (W - cols * dot) / 2; oy = (H - gridH) / 2;
-  off.width = W; off.height = H;
-  const o = off.getContext('2d'), rad = dot * 0.42;
-  o.fillStyle = '#000'; o.fillRect(0, 0, W, H);
-  o.fillStyle = S.rainbow ? 'rgba(255,255,255,.08)' : hexA(S.color, .12);
-  o.beginPath();
-  for (let c = 0; c < cols; c++)
-    for (let r = 0; r < S.rows; r++) {
-      const x = ox + c * dot + dot / 2, y = oy + r * dot + dot / 2;
-      o.moveTo(x + rad, y); o.arc(x, y, rad, 0, Math.PI * 2);
-    }
-  o.fill();
-}
-
-/* ---------- Animación ---------- */
-let last = performance.now();
-function frame(t) {
-  const dt = Math.min(0.1, (t - last) / 1000); last = t;
-  offset += S.speed * 6 * dt;
-  ctx.drawImage(off, 0, 0);
-  if (mask && (!S.blink || Math.floor(t / 400) % 2 === 0)) {
-    const {w, rows, data} = mask;
-    let dir = S.dir; if (dir === 'fixed' && w > cols) dir = 'left';
-    const pos = offset % (cols + w);
-    const xs = dir === 'left' ? Math.floor(cols - pos) : dir === 'right' ? Math.floor(-w + pos) : Math.floor((cols - w) / 2);
-    const c0 = Math.max(0, xs), c1 = Math.min(cols, xs + w), rad = dot * 0.42;
-    if (!S.rainbow) { ctx.fillStyle = S.color; ctx.shadowColor = S.color; ctx.shadowBlur = dot * 0.6; ctx.beginPath(); }
-    for (let c = c0; c < c1; c++) {
-      const tx = c - xs, x = ox + c * dot + dot / 2;
-      if (S.rainbow) { ctx.fillStyle = `hsl(${(c * 8 + t * 0.12) % 360},100%,55%)`; ctx.beginPath(); }
-      for (let r = 0; r < rows; r++) {
-        if (!data[r * w + tx]) continue;
-        const y = oy + r * dot + dot / 2;
-        ctx.moveTo(x + rad, y); ctx.arc(x, y, rad, 0, Math.PI * 2);
-      }
-      if (S.rainbow) ctx.fill();
-    }
-    if (!S.rainbow) { ctx.fill(); ctx.shadowBlur = 0; }
-  }
-  requestAnimationFrame(frame);
-}
-
-/* ---------- Panel ---------- */
-const panel = $('panel'), hint = $('hint');
-let hintTimer;
-function togglePanel(show) {
-  panel.classList.toggle('hide', !show);
-  if (!show) { hint.classList.remove('off'); clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.add('off'), 2500); }
-  else hint.classList.add('off');
-}
-function renderColors() {
-  $('colors').innerHTML = PALETTE.map(c =>
-    `<button class="sw${!S.rainbow && S.color === c ? ' on' : ''}" style="background:${c}" data-c="${c}" aria-label="Color ${c}"></button>`
-  ).join('') + `<span class="sw pick${!S.rainbow && !PALETTE.includes(S.color) ? ' on' : ''}"><input type="color" id="custom" value="${S.color}" aria-label="Color personalizado"></span>`;
-  $('custom').addEventListener('input', e => setColor(e.target.value));
-}
-function setColor(c) { S.color = c; S.rainbow = false; $('rainbow').checked = false; document.documentElement.style.setProperty('--acc', c); renderColors(); layout(); save(); }
-function syncUI() {
-  $('text').value = S.text; $('rainbow').checked = S.rainbow; $('blink').checked = S.blink;
-  $('speed').value = S.speed; $('speedV').textContent = S.speed;
-  $('rows').value = S.rows; $('rowsV').textContent = S.rows;
-  document.querySelectorAll('#dir button').forEach(b => b.classList.toggle('on', b.dataset.v === S.dir));
-  document.documentElement.style.setProperty('--acc', S.rainbow ? '#ff1744' : S.color);
-  renderColors();
-}
-
-$('colors').addEventListener('click', e => { const c = e.target.dataset?.c; if (c) setColor(c); });
-$('text').addEventListener('input', e => { S.text = e.target.value; buildMask(); save(); });
-$('rainbow').addEventListener('change', e => { S.rainbow = e.target.checked; syncUI(); layout(); save(); });
-$('blink').addEventListener('change', e => { S.blink = e.target.checked; save(); });
-$('speed').addEventListener('input', e => { S.speed = +e.target.value; $('speedV').textContent = S.speed; save(); });
-$('rows').addEventListener('input', e => { S.rows = +e.target.value; $('rowsV').textContent = S.rows; buildMask(); layout(); save(); });
-$('dir').addEventListener('click', e => { const v = e.target.dataset?.v; if (!v) return; S.dir = v; offset = 0; syncUI(); save(); });
-$('close').addEventListener('click', () => togglePanel(false));
-$('show').addEventListener('click', () => togglePanel(false));
-canvas.addEventListener('click', () => togglePanel(panel.classList.contains('hide')));
-
-/* ---------- Pantalla completa + pantalla siempre encendida ---------- */
-let wakeLock = null;
-async function keepAwake() { try { wakeLock = await navigator.wakeLock?.request('screen'); } catch (e) {} }
-$('fs').addEventListener('click', async () => {
-  try {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-      try { await screen.orientation.lock('landscape'); } catch (e) {}
-      togglePanel(false);
-    } else await document.exitFullscreen();
-  } catch (e) {}
-  keepAwake();
-});
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && wakeLock) keepAwake(); });
-
-addEventListener('resize', layout);
-syncUI(); buildMask(); layout();
-requestAnimationFrame(frame);
-}
-</script>
+<footer><div class="wrap">© 2026 Eusebio Frank Oviedo Turpo · Arequipa, Perú</div></footer>
 </body>
 </html>
